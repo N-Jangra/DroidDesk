@@ -1,0 +1,87 @@
+/* Wrapper fills the available flex space and centers the player */
+.video-wrapper {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-player {
+  position: relative;
+  /* aspect-ratio is set via inline style from stream dims.
+     We set width:100% and height:auto so the browser uses the aspect-ratio
+     to compute height. max-height clamps the element inside the wrapper,
+     and width auto-shrinks via aspect-ratio when height hits the clamp.
+     This is the correct object-fit:contain equivalent for a div. */
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000;
+  border-radius: 0;
+  overflow: hidden;
+  outline: none;
+}
+.video-player.video-player-interactive {
+  cursor: none;
+}
+.video-player.video-player-interactive:focus {
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+.video-cursor {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin-left: -2px;
+  margin-top: -2px;
+  pointer-events: none;
+  z-index: 10;
+  background: white;
+  clip-path: polygon(0% 0%, 0% 100%, 25% 75%, 40% 100%, 55% 93%, 40% 68%, 68% 68%);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
+}
+.video-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+}
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #71717a;
+  pointer-events: none;
+  text-align: center;
+  padding: 16px;
+}
+.video-overlay.status-connected {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.video-overlay.status-error {
+  color: #f87171;
+}
+.video-metadata {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  font-size: 11px;
+  color: #e2e8f0;
+  pointer-events: none;
+}

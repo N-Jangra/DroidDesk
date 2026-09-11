@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package dex.protocol;
+
+// Video: H.264 encoded frame (binary payload over WebSocket port 7110)
+message VideoFrame {
+  int64 pts_us = 1;        // Presentation timestamp (microseconds)
+  bool keyframe = 2;        // True if IDR / keyframe
+  bytes data = 3;           // Raw H.264 NAL units (Annex B or length-prefixed)
+  int32 width = 4;          // Frame width (optional, for SPS or metadata)
+  int32 height = 5;         // Frame height (optional)
+}
+
+// Input events (WebSocket port 7111) - Phase 2+
+message InputEvent {
+  oneof event {
+    KeyEvent key = 1;
+    MotionEvent motion = 2;
+    ScrollEvent scroll = 3;
+  }
+}
+
+message KeyEvent {
+  int32 action = 1;         // ACTION_DOWN=0, ACTION_UP=1
+  int32 keycode = 2;        // Android KeyEvent keyCode
+  int32 meta_state = 3;
+}
+
+message MotionEvent {
+  int32 action = 1;         // ACTION_DOWN, MOVE, UP, etc.
+  float x = 2;
+  float y = 3;
+  int32 pointer_id = 4;
+}
+
+message ScrollEvent {
+  float x = 1;
+  float y = 2;
+  float delta_x = 3;
+  float delta_y = 4;
+}

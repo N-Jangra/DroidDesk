@@ -12,9 +12,18 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    signingConfigs {
+        create("release") {
+            storeFile = file("../../droiddesk-release.jks")
+            storePassword = "CHANGE_ME_STORE_PASSWORD"
+            keyAlias = "CHANGE_ME_KEY_ALIAS"
+            keyPassword = "CHANGE_ME_KEY_PASSWORD"
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

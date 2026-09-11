@@ -41,6 +41,12 @@ gradle wrapper   # one-time, if ./gradlew doesn’t exist
 Or build the APK only: `./gradlew assembleDebug`, then  
 `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
 
+For a release build, update the placeholder signing values in
+`android-app/app/build.gradle.kts` with your own keystore path, store password,
+key alias, and key password. Never commit real passwords or private keystore
+files; keep them in a local file such as `.build.dont-commit`, which is ignored
+by Git.
+
 Then on the device: open the app, grant “Display over other apps”; the app stays in background and serves the stream on port 7110.
 
 ### 2. PC client (USB)

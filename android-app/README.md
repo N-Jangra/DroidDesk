@@ -24,6 +24,11 @@
 
 **Release APK (for distribution; requires signing):**
 
+Before building a release APK, replace the `CHANGE_ME_*` placeholder values in
+`app/build.gradle.kts` with your own keystore path, store password, key alias,
+and key password. Keep the real values in a local file such as
+`.build.dont-commit`; it is ignored by Git and must never be committed.
+
 1. **Build → Generate Signed Bundle / APK…**.
 2. Choose **APK** → **Next**.
 3. **Create new** (or choose an existing) keystore:
